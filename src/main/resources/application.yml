@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: sporty-live-tracker
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+      properties:
+        spring.json.add.type.headers: false
+        enable.idempotence: true
+        delivery.timeout.ms: 8000
+        request.timeout.ms: 3000
+        max.block.ms: 3000
+
+score-api:
+  base-url: ${SCORE_API_BASE_URL:http://localhost:8089}
+
+kafka:
+  topic:
+    score-updates: score-updates
+
+scheduler:
+  thread-pool-size: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.sporty.livetracker: DEBUG
+    org.springframework.kafka: INFO

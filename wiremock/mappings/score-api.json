@@ -1,0 +1,21 @@
+{
+  "mappings": [
+    {
+      "request": {
+        "method": "GET",
+        "urlPattern": "/scores/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "eventId": "{{request.pathSegments.[1]}}",
+          "currentScore": "1:0"
+        },
+        "transformers": ["response-template"]
+      }
+    }
+  ]
+}
